@@ -1,20 +1,36 @@
 import { getKeys, modelConfig } from './store/keys'
 import { accessToken } from './store/auth'
+import { demoCards } from './store/demoCards'
 
 /** 错题本 localStorage 读：JSON.parse 损坏不白屏——清掉坏数据并回空数组，
  *  让用户至少能打开错题本重新存卡。所有读 mc_cards 的地方都走这里 */
 const CARDS_KEY = 'mc_cards'
+// 演示播种标记：只在「从没存过任何卡」时灌一次示例卡。清空错题本只删 mc_cards、
+// 保留 mc_seeded，这样用户清空后不会一刷新示例卡又回来。
+const SEEDED_KEY = 'mc_seeded'
 export function loadCards() {
   try {
     const raw = localStorage.getItem(CARDS_KEY)
-    if (!raw) return []
-    const cards = JSON.parse(raw)
-    return Array.isArray(cards) ? cards : []
+    if (raw) {
+      const cards = JSON.parse(raw)
+      return Array.isArray(cards) ? cards : []
+    }
   } catch {
     // JSON 损坏（浏览器突然崩、手机断电刚好在写）：清掉让应用能自救
     localStorage.removeItem(CARDS_KEY)
     return []
   }
+  // 从没存过卡（线上首次打开是空的）→ 灌入一批演示卡，让访客立刻看到牌堆长什么样
+  if (!localStorage.getItem(SEEDED_KEY)) {
+    localStorage.setItem(SEEDED_KEY, '1')
+    try {
+      localStorage.setItem(CARDS_KEY, JSON.stringify(demoCards))
+    } catch {
+      // 存储满/隐私模式等极端情况：不阻塞，返回内存里的演示卡供本次浏览
+    }
+    return [...demoCards]
+  }
+  return []
 }
 
 /** 统一请求封装：非 2xx 时把后端 detail 变成可读错误抛出 */

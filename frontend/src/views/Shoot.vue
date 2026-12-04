@@ -290,13 +290,7 @@ function confirmCrop() {
           >
             <van-icon name="photograph" size="40" />
             <p>把错题照片拖到这里、点击选择，或 Ctrl+V 粘贴</p>
-            <span class="tip">记得连同你当时的错误作答一起拍进去</span>
           </div>
-          <ol class="steps">
-            <li>拍下或上传错题（连同你的错误作答）</li>
-            <li>确认 AI 识别的题目内容</li>
-            <li>和 AI 对话找到错因，生成错题卡</li>
-          </ol>
         </div>
       </template>
 
@@ -470,19 +464,6 @@ function confirmCrop() {
 .dropzone p {
   margin: 0;
   font-size: 15px;
-}
-
-.dropzone .tip {
-  font-size: 13px;
-  opacity: 0.8;
-}
-
-.steps {
-  margin: 20px 0 0;
-  padding-left: 20px;
-  color: var(--text-secondary);
-  font-size: 14px;
-  line-height: 1.9;
 }
 
 /* 识别前预览 + 圈选 */

@@ -103,18 +103,6 @@ function clear() {
     <van-nav-bar title="设置" fixed placeholder left-arrow @click-left="router.push('/')" />
 
     <div class="content">
-      <div class="intro">
-        <p class="title">为什么要自己配置？</p>
-        <p class="desc">
-          本服务不内置任何模型 Key——识别和对话用的都是你自己的额度，谁也用不到别人的。
-          智谱 Key 在 open.bigmodel.cn 免费申请；也可以接你自己的 DeepSeek / OpenAI / Claude / Gemini，
-          或任何 OpenAI 兼容接口（中转站、本地模型都行）。
-        </p>
-        <p class="privacy">
-          Key 与模型配置只保存在你设备的浏览器里（localStorage），仅随请求使用，不会被存储到服务器。
-        </p>
-      </div>
-
       <!-- 账号（云端同步）：登录后错题本页多出「同步云端」；不登录应用行为不变 -->
       <p class="section-title">账号（云端同步）</p>
       <van-cell-group inset class="fields auth-box">
@@ -145,9 +133,6 @@ function clear() {
           <div class="auth-actions">
             <van-button type="primary" size="small" :loading="authBusy" @click="doLogin">登录</van-button>
             <van-button size="small" plain :loading="authBusy" @click="doSignUp">注册新账号</van-button>
-          </div>
-          <div class="shared-tip">
-            登录后错题卡可同步到云端（Supabase 托管，数据按账号隔离）；不登录也完全可以使用，数据只存本机。
           </div>
         </template>
       </van-cell-group>
@@ -266,35 +251,6 @@ function clear() {
   max-width: 520px;
   margin: 0 auto;
   padding: 20px 0 40px;
-}
-
-.intro {
-  margin: 0 16px 16px;
-  padding: 16px;
-  background: #fff;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-}
-
-.intro p {
-  margin: 0;
-}
-
-.intro .title {
-  font-weight: 600;
-  margin-bottom: 8px;
-}
-
-.intro .desc {
-  font-size: 14px;
-  line-height: 1.7;
-  margin-bottom: 8px;
-}
-
-.intro .privacy {
-  font-size: 12px;
-  line-height: 1.7;
-  color: var(--text-secondary);
 }
 
 .section-title {
